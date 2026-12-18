@@ -22,3 +22,10 @@ venv/
 flagged/
 .DS_Store
 .vscode/
+
+# Private notes (interview prep), never commit
+docs/BUILD_STORY.md
+
+# Private working notes, keep local only
+CLAUDE.md
+PLAN.md

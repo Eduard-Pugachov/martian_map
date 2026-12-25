@@ -30,3 +30,6 @@ docs/BUILD_STORY.md
 # Private working notes, keep local only
 CLAUDE.md
 PLAN.md
+
+# C++ build output
+cpp/build*/

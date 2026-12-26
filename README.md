@@ -15,8 +15,10 @@ Demo slides: https://drive.google.com/file/d/12ANw-0bvfPQVayayq5glP9yKzlYluFNZ/v
    image is used.
 2. **Landforms:** the pretrained DoMars16k classifier, run on the CTX mosaic, adds cost for dunes, rough terrain
    and crater fields.
-3. **Routing:** A* (`skimage.graph.route_through_array`) on a 5 m cost grid. Risk-aware rule: a cell counts as
-   hazard if the U-Net's hazard probability is ≥ 0.1 (chosen on a separate validation region).
+3. **Routing:** A* written in C++ (`cpp/`, called from Python through nanobind) on a 5 m cost grid. It finds the
+   same optimal route cost as `skimage.graph.route_through_array`, which it replaces and which remains the fallback
+   if the extension isn't built; the full 200-pair evaluation runs in under a minute instead of four. Risk-aware
+   rule: a cell counts as hazard if the U-Net's hazard probability is ≥ 0.1 (chosen on a separate validation region).
 
 Train, validation and test are separate spatial blocks with a 300 m buffer; the 6 × 6 km test region is unseen.
 
@@ -32,18 +34,22 @@ Train, validation and test are separate spatial blocks with a 300 m buffer; the 
 
 | Route | Crosses a true hazard (95% CI) | Median extra effort vs DTM route |
 |---|---|---|
-| True slope classes (needs a DTM) | 0% (0–1.9) | 10.1% |
-| **Risk-aware U-Net (image only)** | **5.5% (3.1–9.6)** | 15.2% |
-| Plain U-Net | 21.5% (16.4–27.7) | 15.8% |
-| Landform only (no slope info) | 77.5% (71.2–82.7) | 13.5% |
+| True slope classes (needs a DTM) | 0% (0–1.9) | 10.4% |
+| **Risk-aware U-Net (image only)** | **5.0% (2.7–9.0)** | 15.2% |
+| Plain U-Net | 21.0% (15.9–27.2) | 16.0% |
+| Landform only (no slope info) | 78.0% (71.8–83.2) | 14.1% |
+
+The U-Net cost maps often hold several routes of exactly equal planned cost. Which one the router picks moves these
+figures by about one pair in 200 (the original skimage router gave 5.5% for the risk-aware route).
 
 **Limitations:** single-image slope depends on lighting. On west-facing slopes the hazard IoU drops to 0.14. The
-model was trained and tested in one crater, and 5.5% of routes still cross a hazard: a planning aid, not a guarantee.
+model was trained and tested in one crater, and 5.0% of routes still cross a hazard: a planning aid, not a guarantee.
 
 ## Run the app
 
 ```
 pip install gradio numpy pandas matplotlib rasterio scipy scikit-image pyyaml
+pip install ./cpp    # optional: the C++ router (needs a C++17 compiler and CMake)
 python app/app.py
 ```
 

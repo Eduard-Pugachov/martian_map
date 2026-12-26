@@ -30,7 +30,7 @@ from martianmap.models.landform import sample_to_grid
 from martianmap.terrain.compare_routes import build_costs, compare, wilson_ci95
 from martianmap.terrain.costmap import landform_multiplier
 from martianmap.terrain.hazard_labels import IGNORE
-from martianmap.terrain.route import least_cost_route
+from martianmap.terrain.route import default_backend, least_cost_route
 
 def cost_maps(cfg: dict, split: str, thresholds: list[float]) -> dict:
     """Slope, DEM and the T/O/P/L (+ P@t per threshold) cost maps, cropped to the split's predicted region."""
@@ -155,7 +155,7 @@ def sweep(cfg: dict) -> None:
     print(f"\nrecommended hazard_prob_threshold: {best[2:] if best else 'none meets the extra-cost limit'}")
     out = repo_path(d["sweep_results"])
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps({"n_pairs": len(rows), "summary": summ, "recommended": best}, indent=2))
+    out.write_text(json.dumps({"route_backend": default_backend(), "n_pairs": len(rows), "summary": summ, "recommended": best}, indent=2))
     print(f"wrote {out}")
     fig, ax = plt.subplots(figsize=(7, 5))
     for k, st in summ.items():
@@ -204,7 +204,7 @@ def main() -> None:
 
     out = repo_path(d["results"])
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps({"demo": demo_stats, "pairs": rows, "summary": summ}, indent=2))
+    out.write_text(json.dumps({"route_backend": default_backend(), "demo": demo_stats, "pairs": rows, "summary": summ}, indent=2))
     print(f"wrote {out}")
     if args.preview:
         preview(m, paths, *demo, repo_path(cfg["paths"]["previews"]) / "route_compare.png")

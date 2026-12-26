@@ -1,0 +1,18 @@
+# The C++ A* as its own small Python package (top-level module `martianmap_astar`), kept separate from the
+# main `martianmap` package so the app's `sys.path.insert(0, "src")` can't shadow the compiled module.
+#   uv pip install ./cpp        (or: pip install ./cpp)
+[build-system]
+requires = ["scikit-build-core>=0.10", "nanobind>=2.4"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "martianmap-astar"
+version = "0.1.0"
+description = "C++ A* least-cost routing on cost grids, for martianmap"
+requires-python = ">=3.10"
+dependencies = ["numpy"]
+
+[tool.scikit-build]
+minimum-version = "build-system.requires"
+cmake.build-type = "Release"
+build-dir = "build-py/{wheel_tag}"   # cpp/build-py/, apart from the CMake test build in cpp/build/

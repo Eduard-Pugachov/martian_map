@@ -3,6 +3,7 @@
 Run: python app/app.py   (needs app/data/layers.npz from scripts/export_app_data.py)
 """
 
+import logging
 import sys
 from pathlib import Path
 
@@ -19,7 +20,7 @@ from rasterio.transform import Affine, rowcol  # noqa: E402
 from martianmap.config import load_config, repo_path  # noqa: E402
 from martianmap.terrain.compare_routes import build_costs, compare, risk_classes  # noqa: E402
 from martianmap.terrain.costmap import landform_multiplier  # noqa: E402
-from martianmap.terrain.route import least_cost_route, path_stats  # noqa: E402
+from martianmap.terrain.route import default_backend, least_cost_route, path_stats  # noqa: E402
 
 CFG = load_config()
 B = np.load(repo_path(CFG["app"]["bundle"]))
@@ -33,6 +34,7 @@ THRESH = CFG["hazard"]["thresholds_deg"]
 MULT = landform_multiplier(B["landform"], LF_CLASSES, CFG["cost"]["landform_multiplier"])
 COSTS, TRUE_COST = build_costs(SLOPE, PRED, P_HAZARD, MULT, CFG, CELL, [T_RISK])
 RISK_KEY = f"P@{T_RISK:g}"
+ROUTE_BACKEND = default_backend()  # resolve the router now: a bad route.backend fails at startup
 
 MODE_DTM = "DTM mode (true slope from the elevation model)"
 MODE_FREE = "DTM-free mode (U-Net hazard from the image only)"
@@ -277,18 +279,21 @@ The map covers a 6 x 6 km region that the hazard model never saw during training
 
 | Route | Pairs crossing a true hazard (95% CI) | Median extra cost vs DTM route |
 |---|---|---|
-| Oracle (true slope cut into the 3 classes) | 0% (0-1.9%) | 10.1% |
-| **DTM-free, risk-aware U-Net** | **5.5% (3.1-9.6%)** | 15.2% |
-| Plain U-Net (most likely class) | 21.5% (16.4-27.7%) | 15.8% |
-| Landform only, no hazard information | 77.5% (71.2-82.7%) | 13.5% |
+| Oracle (true slope cut into the 3 classes) | 0% (0-1.9%) | 10.4% |
+| **DTM-free, risk-aware U-Net** | **5.0% (2.7-9.0%)** | 15.2% |
+| Plain U-Net (most likely class) | 21.0% (15.9-27.2%) | 16.0% |
+| Landform only, no hazard information | 78.0% (71.8-83.2%) | 14.1% |
+
+The class-based cost maps often have several routes of exactly equal planned cost; which one the router picks
+moves these figures by about one pair in 200.
 
 On the demo route (landing site to the delta), the plain U-Net route walks down a 25-34 deg scarp face the model
-called "caution"; the risk-aware route avoids it (max true slope 24.0 deg) for 20.5% extra cost.
+called "caution"; the risk-aware route avoids it (max true slope 24.0 deg) for 23.8% extra cost.
 
 ## Limitations
 - Single-image slope depends on the sun: **west-facing slopes are much harder** (hazard IoU 0.14 vs 0.35-0.42).
 - On the validation region (steep northern scarps) DTM-free routes crossed a hazard on about half the pairs, and
-  the risk threshold gave little gain there. The 5.5% above is for this region, not a guarantee elsewhere.
+  the risk threshold gave little gain there. The 5.0% above is for this region, not a guarantee elsewhere.
 - Cost weights, slope thresholds and landform multipliers are reasoned assumptions, not calibrated against
   astronaut data. The landform classifier was trained on other parts of Mars; some classes (for example "mass
   wasting" on the flat floor) are likely wrong here.
@@ -327,4 +332,6 @@ with gr.Blocks(title="A Walk through Jezero Crater") as demo:
     demo.load(update, [mode, overlay, pts, show_plain], outs)
 
 if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
+    logging.getLogger(__name__).info("routing with %s", ROUTE_BACKEND)
     demo.launch(theme=THEME, css=CSS)

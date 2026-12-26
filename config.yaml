@@ -28,6 +28,9 @@ tiles:
   val_blocks: [0, 5, 11, 17]    # northern scarps; contiguous, far from test
 
 route:
+  # Router: auto = C++ A* if the extension is installed (uv pip install ./cpp), else skimage; cpp = require C++
+  # (error if missing); skimage = the original route_through_array. Same optimal cost; equal-cost paths may differ.
+  backend: auto
   # Demo endpoints in map metres (same Eqc CRS as the DTM).
   # Start: Octavia E. Butler landing site, 18.4447N 77.4508E -> x = R*lon, y = R*lat (R = 3,396,190 m)
   start_xy: [4590904, 1093296]

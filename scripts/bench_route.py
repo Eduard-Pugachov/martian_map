@@ -51,7 +51,7 @@ def main() -> None:
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     if route_mod._cpp is None:
-        raise SystemExit("C++ extension not installed (uv pip install ./cpp)")
+        raise SystemExit("C++ extension not installed (pip install ./cpp)")
 
     cfg = load_config()
     costs, cell = app_costs(cfg)

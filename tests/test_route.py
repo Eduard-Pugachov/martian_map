@@ -105,7 +105,7 @@ def test_resolve_backend(monkeypatch: pytest.MonkeyPatch) -> None:
         assert resolve_backend("auto") == resolve_backend("cpp") == "cpp"
     monkeypatch.setattr(route_mod, "_cpp", None)  # as if the extension were never built
     assert resolve_backend("auto") == "skimage"
-    with pytest.raises(ImportError, match="uv pip install ./cpp"):
+    with pytest.raises(ImportError, match="pip install ./cpp"):
         resolve_backend("cpp")
 
 

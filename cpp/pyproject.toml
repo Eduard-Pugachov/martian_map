@@ -1,6 +1,6 @@
 # The C++ A* as its own small Python package (top-level module `martianmap_astar`), kept separate from the
 # main `martianmap` package so the app's `sys.path.insert(0, "src")` can't shadow the compiled module.
-#   uv pip install ./cpp        (or: pip install ./cpp)
+#   pip install ./cpp        (or with uv: uv pip install ./cpp)
 [build-system]
 requires = ["scikit-build-core>=0.10", "nanobind>=2.4"]
 build-backend = "scikit_build_core.build"

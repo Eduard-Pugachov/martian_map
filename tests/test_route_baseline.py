@@ -15,7 +15,7 @@ from martianmap.terrain import route as route_mod
 from martianmap.terrain.route import least_cost_route
 
 if route_mod._cpp is None:
-    pytest.skip("C++ extension not built (uv pip install ./cpp)", allow_module_level=True)
+    pytest.skip("C++ extension not built (pip install ./cpp)", allow_module_level=True)
 if not repo_path(load_config()["app"]["bundle"]).exists():
     pytest.skip("app bundle not built (scripts/export_app_data.py)", allow_module_level=True)
 

@@ -1,6 +1,8 @@
 import numpy as np
-import torch
+import pytest
 from rasterio.transform import Affine
+
+torch = pytest.importorskip("torch", reason="model tests need torch (pip install -r requirements.txt)")
 
 from martianmap.models.landform import CLASSES, UNKNOWN, landform_cell_probs, sample_to_grid
 from martianmap.terrain.costmap import buffer_impassable, landform_multiplier

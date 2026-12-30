@@ -288,7 +288,8 @@ The class-based cost maps often have several routes of exactly equal planned cos
 moves these figures by about one pair in 200.
 
 On the demo route (landing site to the delta), the plain U-Net route walks down a 25-34 deg scarp face the model
-called "caution"; the risk-aware route avoids it (max true slope 24.0 deg) for 23.8% extra cost.
+called "caution"; the risk-aware route avoids it (max true slope 24.0 deg) for 23.8% extra cost
+(+20.5% if the C++ router isn't installed: the fallback picks another route of equal planned cost).
 
 ## Limitations
 - Single-image slope depends on the sun: **west-facing slopes are much harder** (hazard IoU 0.14 vs 0.35-0.42).

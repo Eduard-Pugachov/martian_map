@@ -1,4 +1,4 @@
-"""The C++ A* Python binding (module martianmap_astar, built from cpp/ with `uv pip install ./cpp`).
+"""The C++ A* Python binding (module martianmap_astar, built from cpp/ with `pip install ./cpp`).
 
 Skipped when the extension isn't installed: the app falls back to skimage then (wired in route.py, Phase 3).
 """
@@ -9,7 +9,7 @@ import numpy as np
 import pytest
 from skimage.graph import route_through_array
 
-astar = pytest.importorskip("martianmap_astar", reason="C++ extension not built (uv pip install ./cpp)")
+astar = pytest.importorskip("martianmap_astar", reason="C++ extension not built (pip install ./cpp)")
 
 
 def path_cost(cost: np.ndarray, path: np.ndarray) -> float:

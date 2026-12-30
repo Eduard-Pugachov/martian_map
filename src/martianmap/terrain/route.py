@@ -1,7 +1,7 @@
 """Least-cost routes and path statistics.
 
 Two interchangeable routers with the same step cost and the same optimal route cost:
-  - "cpp":     the C++ A* in cpp/ (module martianmap_astar, installed with `uv pip install ./cpp`)
+  - "cpp":     the C++ A* in cpp/ (module martianmap_astar, installed with `pip install ./cpp`)
   - "skimage": skimage.graph.route_through_array (Dijkstra), the original router and the fallback
 config.yaml `route.backend` picks one; "auto" uses C++ when it is installed, else skimage. Among equal-cost routes
 the two may return different paths (the crater floor has many near-equal corridors).
@@ -36,7 +36,7 @@ def resolve_backend(requested: str) -> str:
         return "skimage"
     if _cpp is None:
         if requested == "cpp":
-            raise ImportError("route.backend is 'cpp' but the C++ extension isn't installed (uv pip install ./cpp)")
+            raise ImportError("route.backend is 'cpp' but the C++ extension isn't installed (pip install ./cpp)")
         return "skimage"
     return "cpp"
 

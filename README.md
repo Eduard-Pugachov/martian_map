@@ -47,6 +47,8 @@ model was trained and tested in one crater, and 5.0% of routes still cross a haz
 
 ## Run the app
 
+Tested with Python 3.13 (Python 3.15 does not work yet: scikit-image has no build for it). From the repo root:
+
 ```
 pip install gradio numpy pandas matplotlib rasterio scipy scikit-image pyyaml
 pip install ./cpp    # optional: the C++ router (needs a C++17 compiler and CMake)
@@ -57,7 +59,8 @@ Open http://127.0.0.1:7860. The app runs on CPU from the precomputed layers in `
 and a goal, or press "Demo route", and switch between DTM mode and DTM-free mode.
 
 Rebuilding everything from the raw data (multi-GB downloads, GPU training) is described in `PLAN.md`; settings are
-in `config.yaml`; tests run with `pytest`.
+in `config.yaml`; tests run with `pip install pytest` and `pytest` (the model tests are skipped unless the
+packages in `requirements.txt` are installed).
 
 ## Data
 

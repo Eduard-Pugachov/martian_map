@@ -1,5 +1,7 @@
 import numpy as np
-import torch
+import pytest
+
+torch = pytest.importorskip("torch", reason="model tests need torch (pip install -r requirements.txt)")
 
 from martianmap.eval.baselines import fit_thresholds, gradient_magnitude
 from martianmap.models.hazard_unet import predict_probs, window_starts

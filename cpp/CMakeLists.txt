@@ -1,5 +1,5 @@
 # C++ A* core, its C++ tests, and (when built by pip via scikit-build-core) the Python module martianmap_astar.
-# Python module:  uv pip install ./cpp    (see pyproject.toml here)
+# Python module:  pip install ./cpp    (see pyproject.toml here)
 # C++ tests:
 #   cmake -S cpp -B cpp/build -DCMAKE_BUILD_TYPE=Release && cmake --build cpp/build && ctest --test-dir cpp/build
 # Extra-checked test builds (use a separate build dir, e.g. cpp/build-check):
